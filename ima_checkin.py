@@ -194,6 +194,20 @@ def week_summary(info):
         mark = {2: "已领", 3: "可领", 4: "未解锁"}.get(status, STATUS_TEXT.get(status, "?"))
         cells.append("%s:%s" % (top, mark))
     return "  ".join(cells)
+    
+def Wechat_Webhook_SendMessage(msg):
+    #url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=57e5a8c9-1c0e-417f-a9e3-deb4d3364e96"
+    url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=a406bf20-f273-4ca5-87fe-02a26ae48019"
+    headers = {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
+        }
+    response = requests.post(url, headers=headers, json=msg)
+    if response.status_code ==200:
+        print("推送消息成功！")
+    else:
+        print(response)
+        print("推送消息失败，请检查配置是否正确")
 
 
 def main():
@@ -307,6 +321,7 @@ def main():
 
     if args.as_json:
         print(json.dumps(result, ensure_ascii=False))
+        Wechat_Webhook_SendMessage(json.dumps(result, ensure_ascii=False))
         return
 
     print("[ima 每日签到] %s" % now)
